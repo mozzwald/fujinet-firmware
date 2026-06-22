@@ -12,6 +12,7 @@
 # include "sio/printer.h"
 # include "sio/printerlist.h"
 # include "sio/siocpm.h"
+# include "sio/audio.h"
 # include "sio/voice.h"
 # include "sio/sioFuji.h"
     using PlatformFuji = sioFuji;

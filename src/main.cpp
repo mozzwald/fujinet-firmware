@@ -273,6 +273,8 @@ void main_setup(int argc, char *argv[])
 #ifdef BUILD_ATARI
     SYSTEM_BUS.theFuji->setup();
     SYSTEM_BUS.addDevice(SYSTEM_BUS.theFuji, FUJI_DEVICEID::FUJINET); // the FUJINET!
+    audioDev.setup();
+    SYSTEM_BUS.addDevice(&audioDev, FUJI_DEVICEID::AUDIO); // A: audio device
 
     if (Config.get_apetime_enabled() == true)
         SYSTEM_BUS.addDevice(&platformClock, FUJI_DEVICEID::CLOCK); // APETime compatible, extended for additional return types

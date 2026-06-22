@@ -35,6 +35,7 @@ typedef enum class FUJI_DEVICEID : uint8_t {
   SERIAL_LAST  = 0x53,
   CPM          = 0x5A,
   CASSETTE     = 0x5F,
+  AUDIO        = 0x65,
   PCLINK       = 0x6F,
   NETWORK      = 0x71,
   NETWORK_LAST = 0x78,

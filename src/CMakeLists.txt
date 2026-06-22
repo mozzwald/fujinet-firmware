@@ -18,6 +18,7 @@ set(INCLUDES
     ${CMAKE_SOURCE_DIR}/lib/bus/s100spi
     ${CMAKE_SOURCE_DIR}/lib/bus/sio
 
+    ${CMAKE_SOURCE_DIR}/lib/audio
     ${CMAKE_SOURCE_DIR}/lib/clipboard
     ${CMAKE_SOURCE_DIR}/lib/compat
     ${CMAKE_SOURCE_DIR}/lib/config
@@ -102,6 +103,7 @@ FILE(GLOB_RECURSE SOURCES
     ${CMAKE_SOURCE_DIR}/lib/bus/s100spi/*.cpp
     ${CMAKE_SOURCE_DIR}/lib/bus/sio/*.cpp
 
+    ${CMAKE_SOURCE_DIR}/lib/audio/*.cpp
     ${CMAKE_SOURCE_DIR}/lib/clipboard/*.cpp
     ${CMAKE_SOURCE_DIR}/lib/compat/*.c
     ${CMAKE_SOURCE_DIR}/lib/config/*.cpp
@@ -175,7 +177,7 @@ list(APPEND SOURCES ${PICO_BLOB_SOURCE})
 idf_component_register(
     INCLUDE_DIRS ${INCLUDES}
     SRCS ${SOURCES}
-    PRIV_REQUIRES esp_driver_uart esp_netif esp_driver_gpio fatfs vfs json esp_wifi mbedtls console app_update spi_flash mlff esp_driver_ledc expat gumbo gumbo-query http_parser esp-tls tcp_transport esp_driver_gptimer esp_driver_tsens esp_http_client esp_websocket_client libssh
+    PRIV_REQUIRES esp_driver_uart esp_netif esp_driver_gpio esp_driver_dac fatfs vfs json esp_wifi mbedtls console app_update spi_flash mlff esp_driver_ledc expat gumbo gumbo-query http_parser esp-tls tcp_transport esp_driver_gptimer esp_driver_tsens esp_http_client esp_websocket_client libssh
 )
 
 # NOTE: embedding companion-MCU firmware does NOT happen here. PlatformIO's

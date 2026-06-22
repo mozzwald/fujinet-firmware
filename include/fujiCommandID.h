@@ -204,6 +204,18 @@ typedef enum class CMD : uint8_t {
     DBC_MAPPER_SET_INFO             = 0x49, // I
     DBC_SEGMENT_CLOSE               = 0x43, // C
     DBC_MAPPER_ADD_WINDOW           = 0x41, // A
+
+    AUDIO_STATUS                    = 0x53, // S
+    AUDIO_SET_SOURCE                = 0x4F, // O
+    AUDIO_PLAY                      = 0x50, // P
+    AUDIO_PAUSE                     = 0x41, // A
+    AUDIO_RESUME                    = 0x52, // R
+    AUDIO_STOP                      = 0x58, // X
+    AUDIO_SET_VOLUME                = 0x56, // V
+    AUDIO_GET_INFO                  = 0x49, // I
+    AUDIO_GET_METADATA              = 0x4D, // M
+    AUDIO_SEEK                      = 0x4B, // K
+    AUDIO_CAPABILITIES              = 0x3F, // ?
 } fujiCommandID_t;
 
 #endif /* FUJI_COMMANDS_H */
