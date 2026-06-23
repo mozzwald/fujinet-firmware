@@ -1,5 +1,18 @@
 cmake_minimum_required(VERSION 3.16)
 
+add_executable(audio_decoder_wav_tests
+    AudioDecoderWavTests.cpp
+    ${CMAKE_SOURCE_DIR}/lib/audio/AudioDecoderWav.cpp
+    ${CMAKE_SOURCE_DIR}/lib/audio/AudioSourceMemory.cpp
+)
+
+target_include_directories(audio_decoder_wav_tests PRIVATE
+    ${CMAKE_SOURCE_DIR}/lib/audio/
+    ${CMAKE_SOURCE_DIR}/components_pc/
+)
+
+add_test(NAME audio_decoder_wav_tests COMMAND audio_decoder_wav_tests)
+
 add_executable(fujibuspacket_tests
     FujiBusPacketTests.cpp
     ${CMAKE_SOURCE_DIR}/lib/bus/FujiBusPacket.cpp

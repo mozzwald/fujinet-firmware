@@ -69,7 +69,7 @@ void sioAudio::sio_process(const FujiSIOPacket &packet)
         audiocmd_get_metadata(packet.param8(0), packet.param8(1));
         break;
     case CMD::AUDIO_SEEK:
-        audiocmd_seek(0);
+        audiocmd_seek();
         break;
     default:
         transaction_error();
