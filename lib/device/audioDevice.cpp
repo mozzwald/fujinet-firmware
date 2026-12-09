@@ -128,7 +128,7 @@ void audioDevice::audiocmd_set_source(uint16_t length)
 
     std::vector<char> source(length + 1, 0);
     transaction_begin(TRANS_STATE::WILL_GET);
-    if (!transaction_get(source.data(), length))
+    if (transaction_get(source.data(), length).is_error())
     {
         set_error(AudioError::INVALID_ARGUMENT);
         transaction_error();
@@ -208,7 +208,7 @@ void audioDevice::audiocmd_set_volume(uint8_t aux_volume, bool read_payload)
     if (read_payload)
     {
         transaction_begin(TRANS_STATE::WILL_GET);
-        if (!transaction_get(&volume, sizeof(volume)))
+        if (transaction_get(&volume, sizeof(volume)).is_error())
         {
             set_error(AudioError::INVALID_ARGUMENT);
             transaction_error();
@@ -257,7 +257,7 @@ void audioDevice::audiocmd_seek()
 {
     uint8_t payload[4] = {};
     transaction_begin(TRANS_STATE::WILL_GET);
-    if (!transaction_get(payload, sizeof(payload)))
+    if (transaction_get(payload, sizeof(payload)).is_error())
     {
         set_error(AudioError::INVALID_ARGUMENT);
         transaction_error();

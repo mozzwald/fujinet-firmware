@@ -11,7 +11,7 @@ FakeHttpServer fake_http;
 FakePeer fake_peer;
 
 // utils.cpp's speech helper is never called here; the stub keeps SAM out of the link.
-int sam(int argc, char **argv) { return 0; }
+bool sam_async(int, char **) { return true; }
 
 namespace
 {

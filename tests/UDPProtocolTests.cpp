@@ -12,7 +12,7 @@ FakePeer fake_peer; // TCP.cpp, which Protocol.cpp casts to, needs one
 
 // Neither is called here; the stubs keep DNS and SAM out of the link.
 in_addr_t get_ip4_addr_by_name(const char *hostname) { return IPADDR_NONE; }
-int sam(int argc, char **argv) { return 0; }
+bool sam_async(int, char **) { return true; }
 
 struct Channel
 {

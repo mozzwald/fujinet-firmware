@@ -76,7 +76,7 @@ bool FNXML::parse() { return false; }
 std::optional<std::string> FNXML::rawValue() { return parser_raw_value; }
 void FNXML::setDocument(std::string document) {}
 
-int sam(int argc, char **argv) { return 0; }
+bool sam_async(int, char **) { return true; }
 
 #include "NetworkProtocolFactory.h"
 

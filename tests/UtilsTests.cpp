@@ -6,7 +6,7 @@
 #include "string_utils.h"
 #include "U8Char.h"
 
-int sam(int argc, char **argv) { return 0; }
+bool sam_async(int, char **) { return true; }
 
 TEST_CASE("util_stoi parses what std::stoi parses")
 {
